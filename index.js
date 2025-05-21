@@ -25,6 +25,10 @@ async function run() {
 
      const gardeningTipsCollection = client.db("tipCollection").collection('tip');
 
+    app.get("/gardeningTips",async(req,res)=>{
+        const result= await gardeningTipsCollection.find().toArray();
+        res.send(result)
+    })
 
      app.post("/gardeningTips",async(req,res)=>{
         const body = req.body;
