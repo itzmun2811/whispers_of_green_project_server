@@ -20,10 +20,153 @@ const client = new MongoClient(uri, {
   }
 });
 
+
+
+
+
+
+
 async function run() {
   try {
 
      const gardeningTipsCollection = client.db("tipCollection").collection('tip');
+     const gardenersCollections= client.db('gardenersDb').collection('gardeners');
+
+ const gardener = [
+  {
+    name: "Rubel Hossain",
+    age: 34,
+    gender: "Male",
+    status: "active",
+    experience: 7,
+    image: "https://i.ibb.co/YBR6tHBj/farmer2.jpg",
+    sharedTips: 20,
+    location: "Bogura, Bangladesh",
+ 
+  },
+  {
+    name: "Sabina Akter",
+    age: 29,
+    gender: "Female",
+    status: "active",
+    experience: 5,
+    image: "https://i.ibb.co/gF6dNq2z/farmer6.jpg",
+    sharedTips: 17,
+    location: "Chattogram, Bangladesh",
+    
+  },
+  {
+    name: "Md. Saiful Islam",
+    age: 40,
+    gender: "Male",
+    status: "active",
+    experience: 10,
+    image: "https://i.ibb.co/0j783SBJ/farmer1.jpg",
+    sharedTips: 25,
+    location: "Rajshahi, Bangladesh",
+ 
+  },
+  {
+    name: "Sharmin Sultana",
+    age: 31,
+    gender: "Female",
+    status: "active",
+    experience: 6,
+    image: "https://i.ibb.co/kVH2zgVf/farmer7.webp",
+    sharedTips: 19,
+    location: "Sylhet, Bangladesh",
+  
+  },
+  {
+    name: "Tanvir Ahmed",
+    age: 33,
+    gender: "Male",
+    status: "active",
+    experience: 4,
+    image: "https://i.ibb.co/hxbQ2xkc/farmer-3.webp",
+    sharedTips: 14,
+    location: "Dhaka, Bangladesh",
+
+  },
+  {
+    name: "Mahmuda Khanom",
+    age: 37,
+    gender: "Female",
+    status: "active",
+    experience: 8,
+    image: "https://i.ibb.co/3yx214xb/farmer8.webp",
+    sharedTips: 21,
+    location: "Khulna, Bangladesh",
+
+  },
+  {
+    name: "Jasim Uddin",
+    age: 42,
+    gender: "Male",
+    status: "inactive",
+    experience: 12,
+    image: "https://i.ibb.co/hxbQ2xkc/farmer-3.webp",
+    sharedTips: 8,
+    location: "Mymensingh, Bangladesh",
+
+  },
+  {
+    name: "Rozina Begum",
+    age: 30,
+    gender: "Female",
+    status: "inactive",
+    experience: 3,
+    image: "https://i.ibb.co/qMnp83jz/farmer-9.jpg",
+    sharedTips: 4,
+    location: "Barishal, Bangladesh",
+
+  },
+  {
+    name: "Nurul Islam",
+    age: 45,
+    gender: "Male",
+    status: "inactive",
+    experience: 15,
+    image: "https://i.ibb.co/MQxZbpm/famer5.jpg",
+    sharedTips: 30,
+    location: "Dinajpur, Bangladesh",
+  },
+  {
+    name: "Farzana Islam",
+    age: 28,
+    gender: "Female",
+    status: "inactive",
+    experience: 2,
+    image: "https://i.ibb.co/67GNpL5X/farmer-10.jpg",
+    sharedTips: 3,
+    location: "Cumilla, Bangladesh",
+  
+  }
+     ];
+
+app.post('/gardeners',async(req,res)=>{
+    const body=req.body;
+    console.log(body)
+    const result =await gardenersCollections.insertMany(gardener);
+    res.send(result)
+})
+
+app.get('/gardeners',async (req, res) => {
+  const result = await gardenersCollections.find().toArray()
+res.send(result);
+  
+});
+
+   
+   
+   
+    
+
+
+
+
+
+// gardening tips section
 
     app.get("/gardeningTips",async(req,res)=>{
         const result= await gardeningTipsCollection.find().toArray();
@@ -66,6 +209,10 @@ async function run() {
         const result = await gardeningTipsCollection.deleteOne(query);
         res.send(result)
      })
+
+
+
+
 
 
     // Connect the client to the server	(optional starting in v4.7)
