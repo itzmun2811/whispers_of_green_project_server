@@ -31,7 +31,74 @@ async function run() {
 
      const gardeningTipsCollection = client.db("tipCollection").collection('tip');
      const gardenersCollections= client.db('gardenersDb').collection('gardeners');
+     const trendingTipsCollection= client.db('trendingtipsGroup').collection('trending');
 
+// trending tips section
+
+const trendingTips = [
+  {
+    title: "Water Early in the Morning",
+    description: "Watering plants early reduces evaporation and helps roots absorb moisture efficiently.",
+    sharedTips: 30
+  },
+  {
+    title: "Use Compost for Rich Soil",
+    description: "Compost improves soil structure, provides nutrients, and helps retain moisture.",
+    sharedTips: 27
+  },
+  {
+    title: "Grow Companion Plants",
+    description: "Plant basil near tomatoes to enhance growth and deter pests naturally.",
+    sharedTips: 25
+  },
+  {
+    "title": "Inspect Leaves Regularly",
+    "description": "Check the underside of leaves for pests like aphids or fungus to prevent outbreaks.",
+    "sharedTips": 18
+  },
+   {
+    "title": "Choose the Right Fertilizer",
+    "description": "Match fertilizer type to plant needs—use high-nitrogen for leafy greens and phosphorus-rich for root crops.",
+    "sharedTips": 14
+  },
+   {
+    "title": "Save Rainwater",
+    "description": "Collect rainwater in barrels to conserve water and reduce dependency on tap water for irrigation.",
+    "sharedTips": 13
+  },
+  {
+    title: "Use Mulch to Retain Moisture",
+    description: "Mulching conserves water, prevents weeds, and keeps roots cool in hot weather.",
+    sharedTips: 20
+  },
+  {
+    "title": "Prune Plants Properly",
+    "description": "Regular pruning encourages healthy growth and removes dead or diseased branches.",
+    "sharedTips": 16
+  }
+];
+
+
+app.post('/trendingTips',async(req,res)=>{
+    // const body=req.body;
+    // console.log(body)
+    const result =await trendingTipsCollection.insertMany(trendingTips);
+    req.send(result)
+})
+app.get('/trendingTips',async (req, res) => {
+  const result = await trendingTipsCollection.find().toArray()
+res.send(result);
+  
+});
+ app.get('/trendingTips/trending',async(req,res)=>{
+    const result= await trendingTipsCollection.find().limit(6).toArray();
+    res.send(result)
+ })
+
+
+
+    
+// gardeners section
  const gardener = [
   {
     name: "Rubel Hossain",
@@ -156,6 +223,10 @@ app.get('/gardeners',async (req, res) => {
 res.send(result);
   
 });
+ app.get('/gardeners/active',async(req,res)=>{
+    const result= await gardenersCollections.find({status:"active"}).limit(6).toArray();
+    res.send(result)
+ })
 
    
    
@@ -209,6 +280,8 @@ res.send(result);
         const result = await gardeningTipsCollection.deleteOne(query);
         res.send(result)
      })
+
+    
 
 
 
