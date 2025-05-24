@@ -240,9 +240,18 @@ res.send(result);
 // gardening tips section
 
     app.get("/gardeningTips",async(req,res)=>{
-        const result= await gardeningTipsCollection.find().toArray();
-        res.send(result)
+    
+     const difficulty = req.query.difficulty;
+      const filter = {
+      availability: 'Public',
+      ...(difficulty ? { difficulty } : {})
+    };
+//   const filter = difficulty ? { difficulty } : {};
+ const result= await gardeningTipsCollection.find(filter).toArray();
+  res.send(result)
     })
+
+    
     app.get("/gardeningTips/:id",async(req,res)=>{
         const id =req.params.id;
         const query ={
@@ -251,12 +260,21 @@ res.send(result);
         const result = await gardeningTipsCollection.findOne(query);
         res.send(result)
     })
+    // app.get("/gardeningTips/:id/liked",async(req,res)=>{
+    //     const id =req.params.id;
+    //     const query ={
+    //         _id : new ObjectId(id)
+    //     };
+    //     const result = await gardeningTipsCollection.findOne(query);
+    //     res.send(result)
+    // })
 
      app.post("/gardeningTips",async(req,res)=>{
         const body = req.body;
         const result = await gardeningTipsCollection.insertOne(body);
         res.send(result);
      })
+     
 
      app.put("/gardeningTips/:id",async(req,res)=>{
        const id =req.params.id;
@@ -273,6 +291,22 @@ res.send(result);
 
 
      })
+    
+    //  app.put("/gardeningTips/:id/liked",async(req,res)=>{
+    //    const id =req.params.id;
+    //    const filter ={
+    //     _id : new ObjectId(id)
+    //    };
+    //    const options ={upsert : true};
+    //    const updatedTips = req.body;
+    //    const updatedDoc ={
+    //     $set: updatedTips
+    //    }
+    //    const result = await gardeningTipsCollection.updateOne(filter,updatedDoc,options);
+    //    res.send(result)
+
+
+    //  })
     
      app.delete('/gardeningTips/:id', async(req,res)=>{
          const id=req.params.id;
