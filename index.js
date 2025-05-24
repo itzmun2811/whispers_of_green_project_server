@@ -31,73 +31,7 @@ async function run() {
 
      const gardeningTipsCollection = client.db("tipCollection").collection('tip');
      const gardenersCollections= client.db('gardenersDb').collection('gardeners');
-     const trendingTipsCollection= client.db('trendingtipsGroup').collection('trending');
-
-// trending tips section
-
-const trendingTips = [
-  {
-    title: "Water Early in the Morning",
-    description: "Watering plants early reduces evaporation and helps roots absorb moisture efficiently.",
-    sharedTips: 30
-  },
-  {
-    title: "Use Compost for Rich Soil",
-    description: "Compost improves soil structure, provides nutrients, and helps retain moisture.",
-    sharedTips: 27
-  },
-  {
-    title: "Grow Companion Plants",
-    description: "Plant basil near tomatoes to enhance growth and deter pests naturally.",
-    sharedTips: 25
-  },
-  {
-    "title": "Inspect Leaves Regularly",
-    "description": "Check the underside of leaves for pests like aphids or fungus to prevent outbreaks.",
-    "sharedTips": 18
-  },
-   {
-    "title": "Choose the Right Fertilizer",
-    "description": "Match fertilizer type to plant needs—use high-nitrogen for leafy greens and phosphorus-rich for root crops.",
-    "sharedTips": 14
-  },
-   {
-    "title": "Save Rainwater",
-    "description": "Collect rainwater in barrels to conserve water and reduce dependency on tap water for irrigation.",
-    "sharedTips": 13
-  },
-  {
-    title: "Use Mulch to Retain Moisture",
-    description: "Mulching conserves water, prevents weeds, and keeps roots cool in hot weather.",
-    sharedTips: 20
-  },
-  {
-    "title": "Prune Plants Properly",
-    "description": "Regular pruning encourages healthy growth and removes dead or diseased branches.",
-    "sharedTips": 16
-  }
-];
-
-
-app.post('/trendingTips',async(req,res)=>{
-    // const body=req.body;
-    // console.log(body)
-    const result =await trendingTipsCollection.insertMany(trendingTips);
-    req.send(result)
-})
-app.get('/trendingTips',async (req, res) => {
-  const result = await trendingTipsCollection.find().toArray()
-res.send(result);
-  
-});
- app.get('/trendingTips/trending',async(req,res)=>{
-    const result= await trendingTipsCollection.find().limit(6).toArray();
-    res.send(result)
- })
-
-
-
-    
+      
 // gardeners section
  const gardener = [
   {
@@ -230,14 +164,12 @@ res.send(result);
 
    
    
-   
-    
-
-
-
-
-
 // gardening tips section
+
+  app.get("/allGardeningTips",async(req,res)=>{
+    const result = await gardeningTipsCollection.find().toArray();
+    res.send(result);
+  })
 
     app.get("/gardeningTips",async(req,res)=>{
     
@@ -246,12 +178,16 @@ res.send(result);
       availability: 'Public',
       ...(difficulty ? { difficulty } : {})
     };
-//   const filter = difficulty ? { difficulty } : {};
- const result= await gardeningTipsCollection.find(filter).toArray();
+   const result= await gardeningTipsCollection.find(filter).toArray();
   res.send(result)
     })
 
-    
+app.get('/gardeningTips/trending',async(req,res)=>{
+    const result= await gardeningTipsCollection.find().limit(6).toArray();
+    res.send(result)
+ })
+
+
     app.get("/gardeningTips/:id",async(req,res)=>{
         const id =req.params.id;
         const query ={
@@ -260,14 +196,10 @@ res.send(result);
         const result = await gardeningTipsCollection.findOne(query);
         res.send(result)
     })
-    // app.get("/gardeningTips/:id/liked",async(req,res)=>{
-    //     const id =req.params.id;
-    //     const query ={
-    //         _id : new ObjectId(id)
-    //     };
-    //     const result = await gardeningTipsCollection.findOne(query);
-    //     res.send(result)
-    // })
+
+
+
+
 
      app.post("/gardeningTips",async(req,res)=>{
         const body = req.body;
@@ -291,22 +223,20 @@ res.send(result);
 
 
      })
-    
-    //  app.put("/gardeningTips/:id/liked",async(req,res)=>{
-    //    const id =req.params.id;
-    //    const filter ={
-    //     _id : new ObjectId(id)
-    //    };
-    //    const options ={upsert : true};
-    //    const updatedTips = req.body;
-    //    const updatedDoc ={
-    //     $set: updatedTips
-    //    }
-    //    const result = await gardeningTipsCollection.updateOne(filter,updatedDoc,options);
-    //    res.send(result)
 
+app.put('/gardeningTips/:id/liked', async (req, res) => {
+  const id = req.params.id;
+  const filter = { _id: new ObjectId(id) };
+  const likedData = req.body;
 
-    //  })
+  const updatedDoc = {
+    $set: likedData
+  };
+   const result = await gardeningTipsCollection.updateOne(filter, updatedDoc);
+    res.send(result);
+ 
+});
+
     
      app.delete('/gardeningTips/:id', async(req,res)=>{
          const id=req.params.id;
@@ -323,9 +253,9 @@ res.send(result);
 
 
     // Connect the client to the server	(optional starting in v4.7)
-    await client.connect();
+    // await client.connect();
     // Send a ping to confirm a successful connection
-    await client.db("admin").command({ ping: 1 });
+    // await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
   } finally {
     
